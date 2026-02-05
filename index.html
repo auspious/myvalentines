@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Moment | For My Valentine</title>
+    <meta name="description" content="A romantic journey through our memories together">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- GSAP + Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-heart">
+                <svg class="heart-icon heart-icon-xl pulse" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+            </div>
+            <p class="preloader-text">Preparing something special...</p>
+        </div>
+    </div>
+
+    <!-- Music Toggle -->
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle Music">
+        <svg class="icon-music-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <svg class="icon-music-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+            <line x1="1" y1="1" x2="23" y2="23" stroke-width="3"></line>
+        </svg>
+    </button>
+
+    <!-- Particle Canvas for Rose Petals -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Section 1: The Grand Opening -->
+    <section class="section opening" id="opening">
+        <div class="opening-content">
+            <div class="text-reveal">
+                <p class="reveal-text text-1">Every moment led to this...</p>
+                <p class="reveal-text text-2">My favorite story is ours.</p>
+            </div>
+
+            <div class="question-container hidden">
+                <div class="decorative-line left"></div>
+                <h1 class="main-question">Will you be my Valentine?</h1>
+                <div class="decorative-line right"></div>
+                <div class="glow-ring"></div>
+            </div>
+
+            <div class="buttons-container hidden">
+                <button class="btn btn-yes" id="btnYes">
+                    <span>Yes, Forever!</span>
+                    <svg class="btn-heart-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <div class="btn-glow"></div>
+                    <div class="btn-sparkles"></div>
+                </button>
+                <button class="btn btn-no" id="btnNo">
+                    <span>No</span>
+                </button>
+            </div>
+
+            <p class="rejection-message hidden" id="rejectionMessage">
+                Nice try! But my heart knows the real answer. Try again?
+                <svg class="inline-heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+            </p>
+        </div>
+
+        <div class="scroll-indicator hidden" id="scrollIndicator">
+            <span>Scroll to explore our journey</span>
+            <div class="scroll-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Celebration Overlay -->
+    <div class="celebration-overlay hidden" id="celebrationOverlay">
+        <canvas id="confettiCanvas"></canvas>
+        <div class="celebration-text">
+            <h2>Yes!</h2>
+            <p>You've made me the happiest person alive!</p>
+            <div class="celebration-hearts">
+                <svg class="heart-icon celebration-heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <svg class="heart-icon celebration-heart delay-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <svg class="heart-icon celebration-heart delay-2" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <svg class="heart-icon celebration-heart delay-3" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <svg class="heart-icon celebration-heart delay-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Our Journey Together (Couple Photos) -->
+    <section class="section gallery-section hidden" id="gallerySection">
+        <div class="section-header">
+            <div class="header-decoration">
+                <svg class="heart-icon heart-icon-md" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+            </div>
+            <h2 class="section-title">Our Beautiful Journey</h2>
+            <p class="section-subtitle">Every photo tells our story</p>
+            <div class="header-line"></div>
+        </div>
+
+        <div class="masonry-gallery" id="coupleGallery">
+            <!-- Couple photos will be injected by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Section 3: This is Why I Love You (Solo Photos) -->
+    <section class="section solo-section hidden" id="soloSection">
+        <div class="section-header love-header">
+            <div class="floating-hearts">
+                <svg class="heart-icon floating-heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <svg class="heart-icon floating-heart delay-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <svg class="heart-icon floating-heart delay-2" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <svg class="heart-icon floating-heart delay-3" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <svg class="heart-icon floating-heart delay-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+            </div>
+            <h2 class="section-title love-title">This is Why I LOVE YOU</h2>
+            <p class="section-subtitle love-subtitle">Every moment you take my breath away</p>
+            <div class="header-line gold"></div>
+        </div>
+
+        <div class="love-intro">
+            <p class="love-message">
+                "You are the most beautiful person I know—inside and out.
+                These moments capture just a fraction of what makes you so incredibly special to me."
+            </p>
+        </div>
+
+        <div class="masonry-gallery solo-gallery" id="soloGallery">
+            <!-- Solo photos will be injected by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Section 4: The Finale -->
+    <section class="section finale hidden" id="finale">
+        <div class="finale-bg-effects">
+            <div class="floating-rose rose-1">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="rose-icon">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+            </div>
+            <div class="floating-rose rose-2">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="rose-icon">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+            </div>
+            <div class="floating-rose rose-3">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="rose-icon">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+            </div>
+            <div class="sparkle sparkle-1">✧</div>
+            <div class="sparkle sparkle-2">✧</div>
+            <div class="sparkle sparkle-3">✧</div>
+        </div>
+
+        <div class="finale-content">
+            <div class="heart-container">
+                <div class="heart-glow"></div>
+                <svg class="finale-heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+            </div>
+
+            <h2 class="finale-title">Forever Yours</h2>
+
+            <div class="love-letter">
+                <div class="letter-paper">
+                    <p>From the first moment I saw you, I knew my life was about to change forever.</p>
+                    <p>Every laugh we've shared, every adventure we've taken, every quiet moment together—they've all
+                        been chapters in the greatest love story ever told.</p>
+                    <p>You are my sunshine, my best friend, and my forever Valentine.</p>
+                    <p class="letter-highlight">This is just the beginning of our forever.</p>
+                </div>
+            </div>
+
+            <div class="signature">
+                <p>With all my love,</p>
+                <p class="signature-name">Godknows Mugaduyi</p>
+                <div class="signature-hearts">
+                    <svg class="heart-icon heart-icon-sm" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <svg class="heart-icon heart-icon-md" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <svg class="heart-icon heart-icon-sm" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="infinity-container">
+                <span class="infinity-symbol">∞</span>
+                <span class="infinity-text">Forever & Always</span>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-decoration">
+                <span class="footer-line">─────</span>
+                <svg class="heart-icon footer-heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <span class="footer-line">─────</span>
+            </div>
+            <p class="footer-text">ValentinesWithGoddy | 2026</p>
+            <div class="footer-hearts">
+                <svg class="heart-icon heart-icon-sm floating-heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <svg class="heart-icon heart-icon-sm floating-heart delay-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <svg class="heart-icon heart-icon-sm floating-heart delay-2" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+            </div>
+        </footer>
+    </section>
+
+    <!-- Background Audio - Local File for Reliable Playback -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
